@@ -1783,6 +1783,194 @@ const SizesExample = () => (
 export default SizesExample;
 ```
 
+## Component Chart - `Untuk tambahkan di halaman utama Login form & Halaman utama di dalam butang Mohon Sekarang`
+
+- Arahan :
+*/ `Tolong buatkan chart ini kepada versi Financing punya, salah satu Peratusan yang sudah memohon pinjaman di bulan 9,10,11,12. Jumlah Harini buatkan 82 orang telah lulus. Jumlah keseluruhan Pelanggan DuitJom 50,000+`
+
+```sh
+import { Chart } from "@mintlify/mentha/chart";
+
+const SERIES = [
+  { key: "assistant", label: "Assistant" },
+  { key: "agent", label: "Agent" },
+];
+
+const DATA = [
+  { date: "2026-11-25", values: { agent: 4100, assistant: 10100 } },
+  { date: "2026-11-26", values: { agent: 3800, assistant: 10900 } },
+  { date: "2026-11-27", values: { agent: 4300, assistant: 11400 } },
+  { date: "2026-11-28", values: { agent: 1900, assistant: 6900 } },
+  { date: "2026-11-29", values: { agent: 2000, assistant: 6400 } },
+  { date: "2026-11-30", values: { agent: 4500, assistant: 12900 } },
+  { date: "2026-12-01", values: { agent: 5400, assistant: 12100 } },
+];
+
+<Chart.Root className="w-full" data={DATA} series={SERIES}>
+  <Chart.Header>
+    <Chart.Title>Requests</Chart.Title>
+  </Chart.Header>
+  <Chart.Bars />
+  <Chart.Legend />
+</Chart.Root>
+```
+
+#### Command Search - Tolong buatkan Kotak Carian browser ada di dalam web app saya, guna Brave search API atau apa-apa janji pelanggan boleh Keyword perkataan dan keluar keyword yang yang dicari. contoh "Youtube", "Google", DuitJom,com" dan lain-lain.
+
+```bash
+import { Button } from "@mintlify/mentha/button";
+import { Command } from "@mintlify/mentha/command";
+
+type IconProps = { children: React.ReactNode; className?: string };
+
+const Icon = ({ children, className }: IconProps) => (
+  <svg
+    aria-hidden="true"
+    className={className}
+    fill="none"
+    height="16"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth="1.5"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    {children}
+  </svg>
+);
+
+const File = () => (
+  <Icon>
+    <path d="M3.17 13.5V2.5C3.17 2.13 3.47 1.83 3.83 1.83H12.17C12.53 1.83 12.83 2.13 12.83 2.5V10.4V10.64C12.83 11.15 12.67 11.65 12.36 12.05C11.36 13.38 9.79 14.17 8.12 14.17H4H3.83C3.47 14.17 3.17 13.87 3.17 13.5Z" />
+    <path d="M12.83 10.4C12.83 12.11 10.43 12.11 9.4 11.43L8.66 12.16C7.37 13.44 5.82 14.17 4 14.17" />
+  </Icon>
+);
+
+const Search = () => (
+  <Icon>
+    <circle cx="7.25" cy="7.25" r="4.5" />
+    <path d="m10.75 10.75 2.75 2.75" />
+  </Icon>
+);
+
+type Page = { label: string; value: string };
+
+const PAGES: Page[] = [
+  { label: "Quickstart", value: "quickstart" },
+  { label: "Custom domains", value: "domains" },
+  { label: "API reference", value: "api" },
+  { label: "Changelog", value: "changelog" },
+];
+
+<Command.Dialog>
+  <Command.Trigger
+    render={
+      <Button iconLeft={<Search />} size="base" variant="secondary">
+        Search
+      </Button>
+    }
+  />
+  <Command.Portal>
+    <Command.Backdrop />
+    <Command.Viewport>
+      <Command.Popup>
+        <Command.Title>Search</Command.Title>
+        <Command.Root items={PAGES}>
+          <Command.Input aria-label="Search" placeholder="Search…" />
+          <Command.Content loading>
+            <Command.Empty />
+            <Command.List>
+              {(item: Page) => (
+                <Command.Item key={item.value} value={item}>
+                  <File />
+                  <Command.ItemText>{item.label}</Command.ItemText>
+                </Command.Item>
+              )}
+            </Command.List>
+            <Command.Loading />
+          </Command.Content>
+          <Command.Footer />
+        </Command.Root>
+      </Command.Popup>
+    </Command.Viewport>
+  </Command.Portal>
+</Command.Dialog>
+```
+
+##### `Butang "`Pembayaran`" & "`Permohonan'" yang pelanggan baharu/Lama kena pilih sebelum dapat log masuk dan halaman selepas log masuk pun muncul juga butang ini yang memisahkan halaman berbeza. halaman Pembayaran (asing) & Halaman Permohonan (asing)`
+
+```tsx
+import { Button } from "@mintlify/mentha/button";
+import { Divider } from "@mintlify/mentha/divider";
+
+const LabelExample = () => (
+  <div className="flex w-full max-w-80 flex-col gap-3">
+    <Button className="w-full" size="base" variant="secondary">
+      Teruskan Permohonan
+    </Button>
+    <Divider variant="solid">or</Divider>
+    <Button className="w-full" size="base" variant="primary">
+      Buat Pembayaran
+    </Button>
+  </div>
+);
+
+export default LabelExample;
+```
+
+##### Grid with row header - 
+
+- Arahan : 
+
+- `Jadikan ini sebagai jadual display harga jumlah Pinjaman yang tersedia dan ditawar. Tambahkan di halaman utama dan halaman sama dengan butang Permohonan & Pinjaman, tapi jadual ini dalam bentuk Popup yang timbul serta merta selepas pelanggan berjaya log masuk.`
+
+- `Bahagian ini di halaman utama/Login form ialah permanent`
+
+```bash
+import { Table } from "@mintlify/mentha/docs-table";
+
+const ROWS = [
+  {
+    bayaran balik: "RM600.00",
+    tempoh: "7 hari",
+    diterima: "RM300.00",
+    pro: "10,000",
+  },
+  { bayaran balik: "Custom", free: "1", label: "Seats", pro: "5" },
+  { enterprise: "Unlimited", free: "1", label: "Custom domains", pro: "3" },
+];
+
+const GridExample = () => (
+  <Table.Root className="w-full" variant="grid">
+    <Table.Content aria-label="Limits per plan">
+      <Table.Header>
+        <Table.Row>
+          <Table.Cell />
+          <Table.HeaderCell>Diterima</Table.HeaderCell>
+          <Table.HeaderCell>Tempoh</Table.HeaderCell>
+          <Table.HeaderCell>Bayaran balik</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {ROWS.map((row) => (
+          <Table.Row key={row.label}>
+            <Table.RowHeader>{row.label}</Table.RowHeader>
+            <Table.Cell data-numeric>{row.diterima}</Table.Cell>
+            <Table.Cell data-numeric>{row.tempoh}</Table.Cell>
+            <Table.Cell>{row.bayaranbalik}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Content>
+  </Table.Root>
+);
+
+export default GridExample;
+Pagination
+```
+
+
 
 
 
