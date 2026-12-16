@@ -269,7 +269,7 @@ import { Tooltip } from "@mintlify/mentha/tooltip";
 
 `Root > [Header > Label > [Optional], [Tooltip.Info]] + Group > (Slot × length + [Separator]) + [Description] + [Error]`. `Header`, `Label`, `Optional`, `Description`, and `Error` behave like the Input parts but are built for OTPInput, so their hooks use the `otp-input-` block.
 
-## Props
+# Props
 
 | Part  | Prop                                          | Values (default)                                                 | Note                                                                                                     |
 | ----- | --------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -287,19 +287,19 @@ import { Tooltip } from "@mintlify/mentha/tooltip";
 | Group | `surface`                                     | `1 \| 2` (`1`)                                                   |                                                                                                          |
 | Slot  | `aria-label`                                  | string (`"Character N of M"`)                                    | Ignored on the first slot, which takes the field label. Pass it to translate.                            |
 
-## Accessibility
+# Accessibility
 
 Only one slot is in the tab order; clicking any slot focuses the first empty one. Beyond the usual arrows and Backspace, <kbd>⌘Backspace</kbd> clears the whole code, and <kbd>Home</kbd>/<kbd>End</kbd>/<kbd>↑</kbd>/<kbd>↓</kbd> jump to the first slot or the first empty one.
 
-## className
+# className
 
 Width and placement go on `Root`. `Group` always lays slots out left to right, even on RTL pages, because codes read that way.
 
-## Styling hooks
+# Styling hooks
 
 Hooks follow `otp-input-<part>` (`otp-input` on Root), plus `-description-icon`, `-description-text`, `-error-icon`, `-error-text`. The separator's icon has no hook; use `[data-component-item="otp-input-separator"] > svg`. Root and every Slot carry `data-disabled`, `data-readonly`, `data-complete`, `data-invalid`, `data-focused`, and `data-filled`. On a Slot, `data-filled` is per slot but `data-focused` is on every slot while any has focus, so style the focused slot with `:focus-visible`. Group and Separator have no field state; style them through Root.
 
-## Gotchas
+# Gotchas
 
 * Render exactly `length` slots; Base UI warns otherwise.
 * Paste or autofill into any slot fills the rest and drops spaces and dashes. Keep paste working: users paste codes from email and password managers.
@@ -311,7 +311,7 @@ Hooks follow `otp-input-<part>` (`otp-input` on Root), plus `-description-icon`,
 * Form reset does not clear the slots; reset `value` yourself.
 * iPhone Safari zooms into the 14px slots on focus; `IosInputZoomScript` from `@mintlify/mentha/input` is opt-in (see `setup.md`).
 
-## Patterns
+# Patterns
 
 Verify on completion, with the loading state on the submit button:
 
@@ -351,16 +351,16 @@ Next: [Pagination](https://www.mintlify.design/components/pagination.md)
 # 2. POPOVER
 
 ---
-title: "Popover"
+*title: "Popover"
 description: "Anchored, non-modal panel for mixed content (fields, switches, buttons) that points at the control that opened it. Use for a small panel of controls that keep their own semantics. Not for a list of commands (use `Menu`), a centered decision (use `Dialog` or `AlertDialog`), a full-height panel (use `Drawer`), or hover-only text (use `Tooltip`)."
-url: https://www.mintlify.design/components/popover
+url: https://www.mintlify.design/components/popover*
 ---
 
 > Index of all pages for agents: [llms.txt](https://www.mintlify.design/llms.txt)
 
 # Popover
 
-Anchored, non-modal panel for mixed content (fields, switches, buttons) that points at the control that opened it. Use for a small panel of controls that keep their own semantics. Not for a list of commands (use `Menu`), a centered decision (use `Dialog` or `AlertDialog`), a full-height panel (use `Drawer`), or hover-only text (use `Tooltip`).
+*Anchored, non-modal panel for mixed content (fields, switches, buttons) that points at the control that opened it. Use for a small panel of controls that keep their own semantics. Not for a list of commands (use `Menu`), a centered decision (use `Dialog` or `AlertDialog`), a full-height panel (use `Drawer`), or hover-only text (use `Tooltip`).*
 
 ## Examples
 
@@ -368,7 +368,7 @@ Anchored, non-modal panel for mixed content (fields, switches, buttons) that poi
 
 A small form anchored to its trigger. Fields take `surface={2}` inside the popup.
 
-```tsx
+```bash
 import { Button } from "@mintlify/mentha/button";
 import { Input } from "@mintlify/mentha/input";
 import { Popover } from "@mintlify/mentha/popover";
@@ -477,11 +477,11 @@ const SettingsExample = () => (
 export default SettingsExample;
 ```
 
-### Without a title
+# Without a title
 
-A popup without a `Popover.Title` needs an `aria-label`. This one opens toward the inline end of an icon button.
+`A popup without a `Popover.Title` needs an `aria-label`. This one opens toward the inline end of an icon button.`
 
-```tsx
+```sh
 import { Button } from "@mintlify/mentha/button";
 import { Popover } from "@mintlify/mentha/popover";
 
@@ -544,9 +544,9 @@ const StatusExample = () => (
 export default StatusExample;
 ```
 
-## Lint contract
+# Lint contract
 
-Each part checks its className with `mentha/no-restyle`. A part with no accepted classes takes no className.
+'Each part checks its className with `mentha/no-restyle`. A part with no accepted classes takes no className.'
 
 | Part | className accepts | Guidance |
 | --- | --- | --- |
@@ -571,9 +571,9 @@ import { Input } from "@mintlify/mentha/input";
 import { Popover } from "@mintlify/mentha/popover";
 ```
 
-CSS: an app on `@mintlify/mentha/tailwind.css` needs nothing more; without Tailwind, import `core.css` and `popover.css` (see `setup.md`).
+### CSS: an app on `@mintlify/mentha/tailwind.css` needs nothing more; without Tailwind, import `core.css` and `popover.css` (see `setup.md`).
 
-## Anatomy
+# Anatomy
 
 ```tsx
 <Popover.Root>
@@ -623,9 +623,9 @@ CSS: an app on `@mintlify/mentha/tailwind.css` needs nothing more; without Tailw
 </Popover.Root>
 ```
 
-`Root > Trigger + Portal > [Backdrop] + Positioner > Popup > [Header > Title, Description] + content + [Footer > Close]`. `Viewport` (Base UI content transitions) is optional and unstyled. There is no `Arrow` part.
+##### `Root > Trigger + Portal > [Backdrop] + Positioner > Popup > [Header > Title, Description] + content + [Footer > Close]`. `Viewport` (Base UI content transitions) is optional and unstyled. There is no `Arrow` part.
 
-## Props
+# Props
 
 | Part           | Prop                         | Values (default)                                                                        | Note                                                                                                                                                                         |
 | -------------- | ---------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1082,18 +1082,23 @@ Menu, Select, and Combobox lists hide their own scrollbar and must not sit in a 
 
 ## Gotchas
 
-* `Root` has no intrinsic size, so nothing scrolls without a bound: `h-*` or `max-h-*` for vertical, a bounded width for horizontal, `min-h-0 flex-1` in a flex column.
-* `Content` is `flex flex-col` at the viewport width, so wide children wrap instead of scrolling. For horizontal scrolling give it `w-max` (plus `flex-row` for a row, `min-w-full` to fill the viewport).
-* Scrollbars show only on hover or while scrolling, and Base UI unmounts one whose axis does not overflow unless it has `keepMounted`. Without `Scrollbar` there is no visible affordance.
-* Each axis needs its own `Scrollbar > Thumb`; add `Corner` only when both are present.
-* Inside `Drawer`, set `data-base-ui-swipe-ignore=""` on `Viewport` so scrolling does not start a swipe-to-dismiss (`Drawer.Content` already does this for its body).
-* For edge fades, read `data-overflow-{x,y}-{start,end}` on `Root` or the `--scroll-area-overflow-{x,y}-{start,end}` pixel variables on `Viewport`. The variables are registered with `inherits: false`, so use them in `Viewport`'s own styles (a `mask-image`), not on its children or pseudo-elements.
+* `Root` has no intrinsic size, so nothing scrolls without a bound: `h-*` or `max-h-*` for vertical, a bounded width for horizontal, `min-h-0 flex-1` in a flex column.`
+
+* `Content` is `flex flex-col` at the viewport width, so wide children wrap instead of scrolling. For horizontal scrolling give it `w-max` (plus `flex-row` for a row, `min-w-full` to fill the viewport).`
+
+* `Scrollbars show only on hover or while scrolling, and Base UI unmounts one whose axis does not overflow unless it has `keepMounted`. Without `Scrollbar` there is no visible affordance.`
+
+* `Each axis needs its own `Scrollbar > Thumb`; add `Corner` only when both are present.
+`
+* `Inside `Drawer`, set `data-base-ui-swipe-ignore=""` on `Viewport` so scrolling does not start a swipe-to-dismiss (`Drawer.Content` already does this for its body).`
+
+* `For edge fades, read `data-overflow-{x,y}-{start,end}` on `Root` or the `--scroll-area-overflow-{x,y}-{start,end}` pixel variables on `Viewport`. The variables are registered with `inherits: false`, so use them in `Viewport`'s own styles (a `mask-image`), not on its children or pseudo-elements.`
 
 ## Patterns
 
-Horizontal strip:
+##### Horizontal strip:
 
-```tsx
+```sh
 <ScrollArea.Root className="max-w-lg rounded-box-6 border border-stroke-main-weak bg-surface-main-surface-1">
   <ScrollArea.Viewport className="focus-visible:rounded-box-6">
     <ScrollArea.Content className="w-max flex-row gap-3 p-3">
@@ -1155,8 +1160,8 @@ Native scroller with the Mentha look (what Popover, Textarea, and Table use):
 <div className="scroll-area-scrollbar max-h-64 overflow-y-auto">…</div>
 ```
 
-Previous: [Radio](https://www.mintlify.design/components/radio.md)
-Next: [Segmented control](https://www.mintlify.design/components/segmented-control.md)
+**Previous: [Radio](https://www.mintlify.design/components/radio.md)
+Next: [Segmented control](https://www.mintlify.design/components/segmented-control.md)**
 
 # Icon Display (Malam/Siang/Desktop)
 
@@ -1317,9 +1322,9 @@ export default InComponentsExample;
 
 ```
 
-# Card - 3 Langkah mudah Mohon Pinjaman (di halaman utama semasa di Login Form dan Halaman Utama selepas pengguna tekan butang "Mohon Sekarang")
+# Card - `3 Langkah mudah Mohon Pinjaman (di halaman utama semasa di Login Form dan Halaman Utama selepas pengguna tekan butang "Mohon Sekarang`
 
-```bash
+```sh
 
 import { Steps } from "@mintlify/mentha/steps";
 
@@ -1351,8 +1356,7 @@ import { Steps } from "@mintlify/mentha/steps";
 
 # Table - Paparan Log Masuk terakhir pengguna dan Jumlah Bayaran(jika ada),
 
-```bash
-
+```sh
 import { Table } from "@mintlify/mentha/table";
 import type { TableColumn } from "@mintlify/mentha/table";
 
@@ -1381,13 +1385,11 @@ const ROWS: Member[] = [
   rows={ROWS}
   sortMode="single"
 />
-
 ```
 
 # Tabs di bahagian user panel dan berfungsi semua apabila tekan.
 
-```bash
-
+```sh
 import { Tabs } from "@mintlify/mentha/tabs";
 
 <Tabs.Root defaultValue="overview" variant="segmented">
@@ -1401,7 +1403,6 @@ import { Tabs } from "@mintlify/mentha/tabs";
   <Tabs.Panel value="projects">Milestones and deadlines.</Tabs.Panel>
   <Tabs.Panel value="settings">Members and billing.</Tabs.Panel>
 </Tabs.Root>
-
 ```
 # Text-Area & Butang "Hantar" -(email kepada support@duitjom.com.
 
@@ -1642,17 +1643,15 @@ const VideoHero = () => (
 );
 
 export default VideoHero;
-
 ```
 
 # Accordion - Terma & Syarat (FAQ) 
 
-Halaman Utama 
+##### Halaman Utama 
 
 |Tolong Buatkan Ayat Baharu |
 
-```bash
-
+```sh
 import { Accordion } from "@mintlify/mentha/accordion";
 
 const Plus = () => (
@@ -1703,13 +1702,11 @@ const Minus = () => (
     <Accordion.Panel>Yes. Mintlify creates a private repository for you.</Accordion.Panel>
   </Accordion.Item>
 </Accordion.Root>
-
 ```
 
 # Banner Failed - Setiap kali ada error ia muncul
 
-```bash
-
+```sh
  client";
 
 import { Alert } from "@mintlify/mentha/alert";
@@ -1754,7 +1751,6 @@ const BannerExample = () => {
 };
 
 export default BannerExample;
-
 ```
 
 # Avatar - Di bahagian User Panel dan ditepi Nama Pengguna
@@ -1762,10 +1758,9 @@ export default BannerExample;
 ```tsx
 |Contoh|
 ```
-(avatar) Selamat kembali, {customer_name}
+(avatar) Selamat kembali, {`customer_name`}
 
 ```bash
-
 |Avatar|
 import { Avatar } from "@mintlify/mentha/avatar";
 import type { AvatarSize } from "@mintlify/mentha/avatar";
@@ -1783,7 +1778,6 @@ const SizesExample = () => (
 );
 
 export default SizesExample;
-
 ```
 
 
