@@ -12,13 +12,12 @@ url: https://www.mintlify.design/components/otp-input
 
 A Base UI OTP field built on Input's parts: one square box per character of a one-time code, with the whole code submitted under one `name`. Use for verification codes, recovery codes, and short PINs. Not for passwords, card numbers, or phone numbers (use `Input`).
 
-## Examples
 
-### Verification code
+# Verification code
 
-One box per character, split by a separator. Paste and autofill fill every slot at once.
+*One box per character, split by a separator. Paste and autofill fill every slot at once.*
 
-```tsx
+```sh
 import { OTPInput } from "@mintlify/mentha/otp-input";
 import { Tooltip } from "@mintlify/mentha/tooltip";
 
@@ -46,7 +45,7 @@ const LabeledExample = () => (
 export default LabeledExample;
 ```
 
-### Verify and show an error
+# Verify and show an error
 
 Verify when the last slot fills. While checking, the field is read-only. Try 123456.
 
@@ -152,9 +151,9 @@ export default VerifyExample;
 
 ### Recovery code
 
-Letters and digits, uppercased as you type, in the small size.
+*Letters and digits, uppercased as you type, in the small size.*
 
-```tsx
+```sh
 "use client";
 
 import { OTPInput } from "@mintlify/mentha/otp-input";
@@ -189,9 +188,9 @@ const RecoveryExample = () => (
 export default RecoveryExample;
 ```
 
-### Masked PIN
+# Masked PIN
 
-`mask` hides the characters. Use it only for a PIN the user chose.
+`mask` hides the characters. Use it only for a PIN the user chose.`
 
 ```tsx
 import { OTPInput } from "@mintlify/mentha/otp-input";
@@ -216,9 +215,9 @@ const PinExample = () => (
 export default PinExample;
 ```
 
-## Lint contract
+# Lint contract
 
-Each part checks its className with `mentha/no-restyle`. A part with no accepted classes takes no className.
+- `Each part checks its className with `mentha/no-restyle`. A part with no accepted classes takes no className.`
 
 | Part | className accepts | Guidance |
 | --- | --- | --- |
@@ -232,9 +231,9 @@ Each part checks its className with `mentha/no-restyle`. A part with no accepted
 | `OTPInput.Separator` | nothing | OTPInput.Separator is a decorative dash between slot groups; it takes no className. |
 | `OTPInput.Slot` | nothing | OTPInput.Slot is a fixed square that takes its size from OTPInput.Group and its rings from the field state; it takes no className. |
 
-## Import
+# Import
 
-```tsx
+```bash
 import { OTPInput } from "@mintlify/mentha/otp-input";
 import type {
   OTPInputRootProps,
@@ -243,9 +242,9 @@ import type {
 import { Tooltip } from "@mintlify/mentha/tooltip";
 ```
 
-CSS: an app on `@mintlify/mentha/tailwind.css` needs nothing more; without Tailwind, import `core.css` and `otp-input.css` (see `setup.md`).
+ *CSS: an app on `@mintlify/mentha/tailwind.css` needs nothing more; without Tailwind, import `core.css` and `otp-input.css` (see `setup.md`*
 
-## Anatomy
+# Anatomy
 
 ```tsx
 <OTPInput.Root length={6} name="code">
