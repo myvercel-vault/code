@@ -1,9 +1,12 @@
 ## 1. Bahagian Code Verification (OTP)
 
 ---
-title: "OTP input"
-description: "A Base UI OTP field built on Input's parts: one square box per character of a one-time code, with the whole code submitted under one `name`. Use for verification codes, recovery codes, and short PINs. Not for passwords, card numbers, or phone numbers (use `Input`)."
-url: https://www.mintlify.design/components/otp-input
+**title** : `"OTP input"`
+**description** : "`A Base UI OTP field built on` 
+
+`Input's parts: one square box per character of a one-time code, with the whole code submitted under one `name`. Use for verification codes, recovery codes, and short PINs. Not for passwords, card numbers, or phone numbers (use `Input`)."`
+
+[Mintlify_url](https://www.mintlify.design/components/otp-input/)
 ---
 
 > Index of all pages for agents: [llms.txt](https://www.mintlify.design/llms.txt)
